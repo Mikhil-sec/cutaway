@@ -3,163 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mikhil Naika · AI films</title>
+<title>Mikhil Naika, AI films</title>
 <meta name="description" content="AI films by Mikhil Naika, Mauritius: The Dodo Came Back (3rd prize, MFDC AI category), 55 Spring Festivals (final stage, China–Mauritius AI Video Competition) and the music video Behind the Door.">
-<meta property="og:title" content="Mikhil Naika · AI films">
+<meta property="og:title" content="Mikhil Naika, AI films">
 <meta property="og:description" content="Three AI films: an award-winning short, a one-day competition film, and an animated music video.">
 <meta property="og:image" content="https://mikhil-sec.github.io/cutaway/media/behind_the_door.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0e0d12; --panel: #17151d; --line: #2a2733; --text: #ece8f2; --muted: #a59fb3;
-    --warm: #ffc56b; --pink: #ff5fb8; --cyan: #4fd8ff;
+    --black: #000;
+    --light: #f2ede3;      /* projector white */
+    --dim: #948e86;        /* warm grey for secondary text */
+    --rule: #26231f;
+    --pink: #ff4fa8;       /* Behind the Door: neon */
+    --red: #ec4b33;        /* 55 Spring Festivals: lanterns */
+    --teal: #6fb7a8;       /* The Dodo Came Back: sea glass */
+    --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --serif: Newsreader, Georgia, serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
-  a { color: var(--warm); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  body { margin: 0; background: var(--black); color: var(--light); font: 18px/1.65 var(--serif); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--light); outline-offset: 4px; }
 
-  header { padding: 88px 0 56px; border-bottom: 1px solid var(--line);
-    background: radial-gradient(900px 400px at 85% 0%, rgba(255,95,184,.14), transparent 60%),
-                radial-gradient(700px 360px at 0% 100%, rgba(79,216,255,.10), transparent 60%); }
-  .eyebrow { color: var(--muted); letter-spacing: .18em; text-transform: uppercase; font-size: 13px; font-weight: 600; }
-  h1 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; margin: 14px 0 18px; }
-  .lede { font-size: 19px; max-width: 680px; color: #d6d1df; }
-  .cta { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--warm); color: #1b1408; border-color: var(--warm); }
-  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  /* ---------- the screen: a slow virtual camera over frames from the films ---------- */
+  .hero { --bar: max(0px, calc((100svh - max(100vw / 2.39, 70svh)) / 2)); position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--black); }
+  .rig { position: absolute; inset: -3%; will-change: transform; }
+  .shot { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transform: var(--from); }
+  .shot.on { opacity: 1; }
+  .shot.on img { animation: move 9.5s cubic-bezier(.45, 0, .55, 1) forwards; }
+  @keyframes move { from { transform: var(--from); } to { transform: var(--to); } }
 
-  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
-  h2 { font-family: Fraunces, Georgia, serif; font-size: 34px; margin: 0 0 28px; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.35) 38%, rgba(0,0,0,0) 62%),
+      linear-gradient(to right, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 55%),
+      radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  .grain { position: absolute; inset: -50%; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain .9s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
 
-  .film { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; margin-bottom: 64px; }
-  .film:last-child { margin-bottom: 0; }
-  video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  .film h3 { font-family: Fraunces, Georgia, serif; font-size: 30px; margin: 4px 0 6px; line-height: 1.15; }
-  .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
-  .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin: 0 6px 8px 0; }
-  .badge.gold { background: rgba(255,197,107,.14); color: var(--warm); border: 1px solid rgba(255,197,107,.35); }
-  .badge.pink { background: rgba(255,95,184,.12); color: #ff9bd3; border: 1px solid rgba(255,95,184,.35); }
-  .badge.cyan { background: rgba(79,216,255,.10); color: #9be8ff; border: 1px solid rgba(79,216,255,.3); }
-  .film p { margin: 0 0 12px; color: #d6d1df; }
-  .film blockquote { margin: 14px 0; padding: 10px 16px; border-left: 3px solid var(--warm); color: var(--text); font-style: italic; background: rgba(255,197,107,.05); border-radius: 0 8px 8px 0; }
-  .film blockquote span { display: block; font-style: normal; color: var(--muted); font-size: 14px; margin-top: 4px; }
-  .tools { font-size: 14px; color: var(--muted); }
-  .tools b { color: var(--text); font-weight: 600; }
-  .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .links { margin-top: 10px; font-size: 15px; }
+  /* letterbox: closed on load, opens to a 2.39:1 frame like a projector starting */
+  .bar { position: absolute; left: 0; right: 0; height: 50%; background: var(--black); z-index: 3;
+    transition: height 1.9s cubic-bezier(.7, 0, .2, 1); }
+  .bar.top { top: 0; } .bar.bottom { bottom: 0; }
+  .open .bar { height: var(--bar); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card h4 { margin: 0 0 8px; font-size: 16px; }
-  .card p, .card li { color: #cfcad8; font-size: 15px; margin: 0; }
-  .card ul { margin: 0; padding-left: 18px; }
+  .title { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 clamp(20px, 5vw, 64px) clamp(28px, 7vh, 72px);
+    opacity: 0; transform: translateY(12px); transition: opacity 1.2s ease 1.5s, transform 1.2s ease 1.5s; }
+  .open .title { opacity: 1; transform: none; }
+  .open .title { padding-bottom: calc(var(--bar) + clamp(24px, 5vh, 56px)); }
+  h1 { font: 900 clamp(64px, 13vw, 190px)/.86 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .title { text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+  .lede { max-width: 34em; margin: 18px 0 0; font-size: clamp(17px, 1.6vw, 21px); color: #e2dccf; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .btn { font: 500 16px/1 var(--serif); padding: 13px 22px; border-radius: 2px; text-decoration: none;
+    border: 1px solid rgba(242,237,227,.6); background: rgba(0,0,0,.25); backdrop-filter: blur(4px); }
+  .btn.primary { background: var(--light); color: var(--black); border-color: var(--light); }
+  .btn:hover { background: rgba(242,237,227,.14); }
+  .btn.primary:hover { background: #fff; }
+  .source { position: absolute; right: clamp(20px, 5vw, 64px); z-index: 2; font-style: italic; font-size: 15px; color: rgba(242,237,227,.75);
+    bottom: calc(var(--bar) + clamp(24px, 5vh, 56px)); transition: opacity .6s; }
 
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-  @media (max-width: 820px) { .film { grid-template-columns: 1fr; } header { padding-top: 56px; } }
+  /* ---------- the films ---------- */
+  main { padding: clamp(64px, 10vw, 120px) clamp(20px, 5vw, 64px) 40px; }
+  .film { --accent: var(--light); max-width: 1180px; margin: 0 auto clamp(96px, 14vw, 170px); }
+  .film.pink { --accent: var(--pink); } .film.red { --accent: var(--red); } .film.teal { --accent: var(--teal); }
+  .screen { position: relative; }
+  .screen::before { content: ""; position: absolute; inset: 6% 4% -6%; z-index: -1; filter: blur(60px); opacity: .32;
+    background: radial-gradient(closest-side, var(--accent), transparent); }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 3px; }
+  video:focus-visible { outline-color: var(--accent); }
+  .credits { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); margin-top: 34px; }
+  h2 { font: 900 clamp(46px, 6.2vw, 88px)/.9 var(--display); margin: 0 0 14px; }
+  h2 .zh { display: block; font: 400 .42em/1.4 var(--serif); color: var(--dim); margin-top: 8px; }
+  .result { color: var(--accent); font-size: 19px; margin: 0 0 6px; }
+  .result + .result { margin-top: -2px; }
+  .facts { color: var(--dim); margin: 10px 0 0; font-size: 16px; }
+  .text p { margin: 0 0 14px; max-width: 36em; }
+  .text .role { color: var(--light); }
+  .text .role b, .text .tools b { font-weight: 500; }
+  .text .tools { color: var(--dim); font-size: 16px; }
+  blockquote { margin: 20px 0; padding-left: 18px; border-left: 2px solid var(--accent); font-style: italic; font-size: 22px; }
+  blockquote footer { font-style: normal; font-size: 15px; color: var(--dim); margin-top: 4px; }
+  .more { font-size: 16px; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+  /* ---------- how I work ---------- */
+  .work { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--rule); }
+  .work h2, .roll h2 { font-size: clamp(38px, 4.6vw, 60px); margin-bottom: 36px; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 44px; }
+  .principles h3 { font: 700 26px/1.1 var(--display); margin: 0 0 8px; letter-spacing: .01em; }
+  .principles p { margin: 0; color: #d6d0c4; font-size: 17px; }
+
+  /* ---------- tools, as end credits ---------- */
+  .roll { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) 0 clamp(72px, 10vw, 120px); border-top: 1px solid var(--rule); text-align: center; }
+  .roll dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; max-width: 760px; margin: 0 auto; text-align: left; }
+  .roll dt { text-align: right; color: var(--dim); font-style: italic; }
+  .roll dd { margin: 0; }
+  .roll .end { margin-top: 54px; font: 900 clamp(34px, 4vw, 52px)/1 var(--display); }
+
+  .foot { max-width: 1180px; margin: 0 auto; padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 15px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  .instant .bar, .instant .title, .instant .shot { transition: none; }
+  @media (max-width: 820px) {
+    .credits { grid-template-columns: 1fr; }
+    .roll dl { grid-template-columns: 1fr; gap: 2px; text-align: center; }
+    .roll dt { text-align: center; margin-top: 14px; }
+    .source { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot.on img { animation: none; transform: none; }
+    .grain { animation: none; }
+    .bar, .title, .shot { transition: none; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="eyebrow">AI film director · Mauritius</div>
+<header class="hero" id="top">
+  <div class="rig" aria-hidden="true">
+    <!-- each frame gets its own camera move: from and to -->
+    <div class="shot" data-film="Behind the Door" style="--from: scale(1.18) translate(-2%, 2%); --to: scale(1.04) translate(1.5%, -1%)"><img src="media/reel/01_neon.jpg" alt=""></div>
+    <div class="shot" data-film="The Dodo Came Back" style="--from: scale(1.04) translate(3%, 0); --to: scale(1.16) translate(-2%, 1%)"><img src="media/reel/02_dodo_forest.jpg" alt=""></div>
+    <div class="shot" data-film="55 Spring Festivals" style="--from: scale(1.2) translate(0, 3%); --to: scale(1.06) translate(0, -1%)"><img src="media/reel/03_shop_dusk.jpg" alt=""></div>
+    <div class="shot" data-film="Behind the Door" style="--from: scale(1.05) rotate(-1.2deg); --to: scale(1.18) rotate(.6deg) translate(-1%, 2%)"><img src="media/reel/04_ink.jpg" alt=""></div>
+    <div class="shot" data-film="The Dodo Came Back" style="--from: scale(1.16) translate(2%, -2%); --to: scale(1.05) translate(-1%, 1%)"><img src="media/reel/05_dodo_light.jpg" alt=""></div>
+    <div class="shot" data-film="55 Spring Festivals" style="--from: scale(1.05) translate(-3%, 0); --to: scale(1.12) translate(3%, -1%)"><img src="media/reel/06_sea.jpg" alt=""></div>
+    <div class="shot" data-film="Behind the Door" style="--from: scale(1.14) translate(0, -2%); --to: scale(1.03) translate(0, 1%)"><img src="media/reel/07_dawn.jpg" alt=""></div>
+  </div>
+  <div class="shade"></div>
+  <div class="grain"></div>
+  <div class="bar top"></div>
+  <div class="bar bottom"></div>
+  <div class="title">
     <h1>Mikhil Naika</h1>
-    <p class="lede">I make films with AI: I write the story, design every frame, and build the tools that keep characters consistent from the first shot to the last. Three films, three very different briefs.</p>
-    <div class="cta">
+    <p class="lede">I make films with AI. Each one starts with a story and a stack of painted frames, and ends with characters who stay themselves from the first shot to the last.</p>
+    <div class="actions">
       <a class="btn primary" href="#films">Watch the films</a>
-      <a class="btn" href="https://github.com/Mikhil-sec/cutaway">How they were made (GitHub)</a>
+      <a class="btn" href="https://github.com/Mikhil-sec/cutaway">See how they were made</a>
     </div>
   </div>
+  <p class="source" aria-hidden="true">From <span id="source">Behind the Door</span></p>
 </header>
 
-<section id="films">
-  <div class="wrap">
-    <h2>Films</h2>
+<main id="films">
 
-    <article class="film">
-      <video controls preload="metadata" poster="media/behind_the_door.jpg" src="media/Behind_the_Door.mp4"></video>
+  <article class="film pink">
+    <div class="screen"><video controls preload="metadata" poster="media/behind_the_door.jpg" src="media/Behind_the_Door.mp4"></video></div>
+    <div class="credits">
       <div>
-        <span class="badge pink">Chroma Awards Season 2 · Music Video</span>
-        <h3>Behind the Door</h3>
-        <div class="meta">Animated music video · 2:31 · 2026</div>
-        <p><b>My role:</b> concept, story and direction.</p>
+        <h2>Behind the Door</h2>
+        <p class="result">Made for the Chroma Awards Season 2, Music Video</p>
+        <p class="facts">Animated music video, 2 min 31 s, 2026</p>
+      </div>
+      <div class="text">
         <p>A boy swallows a glowing marble and his world turns neon. He hides it behind his bedroom door, and each dose fades faster, until his friends open the door and bring back a softer, real colour.</p>
-        <p>Five visual styles for five states of mind (clean anime, neon, pencil sketch, melting ink, watercolour), with every change of state animated as a morph. Kinetic lyrics and a "ghost" of him falling out of his own smiling body on the beat.</p>
-        <p class="tools"><b>Tools:</b> Eleven Music (song), Nano Banana 2.1 (keyframes) and Kling 3.0 (animation) via Magnific, ElevenLabs sound effects and voice, Remotion (lyrics and compositing), ffmpeg.</p>
-        <div class="links"><a href="https://github.com/Mikhil-sec/cutaway/tree/main/films/behind_the_door">Making-of, shot list and song plan →</a></div>
+        <p>Five looks for five states of mind (clean anime, neon, pencil sketch, melting ink, watercolour), each change of state animated as a morph, with kinetic lyrics and a ghost of him falling out of his own smiling body on the beat.</p>
+        <p class="role"><b>My role:</b> concept, story and direction.</p>
+        <p class="tools"><b>Tools:</b> Eleven Music for the song, Nano Banana 2.1 keyframes and Kling 3.0 animation via Magnific, ElevenLabs sound effects and voice, Remotion for lyrics and compositing.</p>
+        <a class="more" href="https://github.com/Mikhil-sec/cutaway/tree/main/films/behind_the_door">Shot list, song plan and making-of</a>
       </div>
-    </article>
+    </div>
+  </article>
 
-    <article class="film">
-      <video controls preload="metadata" poster="media/55_spring_festivals.jpg" src="media/55_Spring_Festivals.mp4"></video>
+  <article class="film red">
+    <div class="screen"><video controls preload="metadata" poster="media/55_spring_festivals.jpg" src="media/55_Spring_Festivals.mp4"></video></div>
+    <div class="credits">
       <div>
-        <span class="badge gold">Final stage · top 6 teams</span>
-        <span class="badge cyan">China–Mauritius AI Video Competition 2026</span>
-        <h3>55 Spring Festivals · 五十五个春节</h3>
-        <div class="meta">Short film · 3:59 · English with Chinese subtitles · 2026</div>
+        <h2>55 Spring Festivals <span class="zh" lang="zh">五十五个春节</span></h2>
+        <p class="result">Final stage, top 6 teams</p>
+        <p class="result">China–Mauritius AI Video Competition 2026</p>
+        <p class="facts">Short film, 3 min 59 s, English with Chinese subtitles</p>
+      </div>
+      <div class="text">
         <p>One shop, one family and 55 years between China and Mauritius, told through the photo taken at the shop door every Spring Festival. Made in one day at the competition bootcamp by Team Proxima: Mikhil Naika, Seeya Awotar and Yorvan Rengasamy.</p>
-        <p><b>My role:</b> lead writer and production lead (story and screenplay, and running the AI production from keyframes to final cut).</p>
-        <blockquote>“The best so far.”<span>A jury member at the public screening</span></blockquote>
+        <blockquote>“The best so far.”<footer>A jury member at the public screening</footer></blockquote>
         <p>Results are announced at the award ceremony in January 2027.</p>
-        <p class="tools"><b>Tools:</b> Meta Muse Image (character sheets and keyframes, ageing one face across 55 years), FLUX 3 Max (animation, with speech), Meta Muse Spark (reviewing every take), ElevenLabs (score and voices), a custom one-day Python pipeline.</p>
-        <div class="links"><a href="https://github.com/Mikhil-sec/cutaway/tree/main/films/55_spring_festivals">Making-of, storyboard and characters →</a></div>
+        <p class="role"><b>My role:</b> lead writer and production lead (story and screenplay, and running the AI production from keyframes to final cut).</p>
+        <p class="tools"><b>Tools:</b> Meta Muse Image for character sheets and keyframes (one face aged across 55 years), FLUX 3 Max animation with speech, Meta Muse Spark reviewing every take, ElevenLabs score and voices, a custom one-day pipeline in Python.</p>
+        <a class="more" href="https://github.com/Mikhil-sec/cutaway/tree/main/films/55_spring_festivals">Storyboard, characters and making-of</a>
       </div>
-    </article>
+    </div>
+  </article>
 
-    <article class="film">
-      <video controls preload="metadata" poster="media/dodo.jpg" src="media/The_Dodo_Came_Back.mp4"></video>
+  <article class="film teal">
+    <div class="screen"><video controls preload="metadata" poster="media/dodo.jpg" src="media/The_Dodo_Came_Back.mp4"></video></div>
+    <div class="credits">
       <div>
-        <span class="badge gold">3rd prize · AI category</span>
-        <span class="badge cyan">MFDC National Short Film Competition 2026</span>
-        <h3>The Dodo Came Back</h3>
-        <div class="meta">Short film · 2:04 · 2026</div>
-        <p>The dodo returns to a Mauritius that no longer has a place for it. Theme: "What if the dodo returns?"</p>
-        <p><b>My role:</b> writer, director and producer; I also built the AI pipeline that made it.</p>
-        <p class="tools"><b>Tools:</b> Meta Muse Image (keyframes), Wan 3.0 and Kling 2.6 (animation), Meta Muse Spark (reviewing every take), Muse Wonder (critiquing the cut over seven versions), Real-ESRGAN upscaling, sound and score via fal.ai, and Cutaway, the AI film pipeline I built for it.</p>
-        <div class="links"><a href="https://github.com/Mikhil-sec/cutaway">Cutaway, the pipeline behind it →</a></div>
+        <h2>The Dodo Came Back</h2>
+        <p class="result">3rd prize, AI category</p>
+        <p class="result">MFDC National Short Film Competition 2026</p>
+        <p class="facts">Short film, 2 min 4 s</p>
       </div>
-    </article>
-  </div>
-</section>
+      <div class="text">
+        <p>The dodo returns to a Mauritius that no longer has a place for it. The competition's theme was "What if the dodo returns?"</p>
+        <p class="role"><b>My role:</b> writer, director and producer; I also built the AI pipeline that made it.</p>
+        <p class="tools"><b>Tools:</b> Meta Muse Image keyframes, Wan 3.0 and Kling 2.6 animation, Meta Muse Spark reviewing every take, Muse Wonder critiquing the cut over seven versions, Real-ESRGAN upscaling, sound and score via fal.ai, all run by Cutaway, my film pipeline.</p>
+        <a class="more" href="https://github.com/Mikhil-sec/cutaway">Cutaway, the pipeline behind it</a>
+      </div>
+    </div>
+  </article>
 
-<section>
-  <div class="wrap">
+  <section class="work" id="work">
     <h2>How I work</h2>
-    <div class="grid">
-      <div class="card"><h4>Keyframes first</h4><p>Every shot starts as a painted still, checked for continuity before any video is generated. A repaint costs cents; a video take costs far more.</p></div>
-      <div class="card"><h4>Characters that stay on-model</h4><p>Character sheets for every character (and every age), used as references for every frame, so a face holds across a whole film.</p></div>
-      <div class="card"><h4>Approval gates</h4><p>Contact sheets before animation, rough cuts with shot IDs burned in, so notes can name a shot and fixes stay cheap.</p></div>
-      <div class="card"><h4>Budgets that hold</h4><p>Every paid call goes through a hard spending cap checked against the provider's real bill.</p></div>
+    <div class="principles">
+      <div><h3>Frames before footage</h3><p>Every shot starts as a painted still and is checked for continuity before any video is generated. A repaint costs cents; a video take costs far more.</p></div>
+      <div><h3>Faces that hold</h3><p>Character sheets for every character, and every age, are the reference for every frame, so a face stays the same across a whole film.</p></div>
+      <div><h3>Notes that name a shot</h3><p>Contact sheets before animation and rough cuts with shot numbers burned in, so feedback is specific and fixes stay cheap.</p></div>
+      <div><h3>Budgets that hold too</h3><p>Every paid generation goes through a hard spending cap, checked against the provider's real bill.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
+  <section class="roll" id="tools">
     <h2>Tools</h2>
-    <div class="grid">
-      <div class="card"><h4>Video</h4><ul><li>Kling 3.0, Kling 2.6</li><li>Wan 3.0</li><li>FLUX 3 Max</li></ul></div>
-      <div class="card"><h4>Images</h4><ul><li>Nano Banana 2.1</li><li>Meta Muse Image</li><li>Real-ESRGAN upscaling</li></ul></div>
-      <div class="card"><h4>Sound and music</h4><ul><li>Eleven Music</li><li>ElevenLabs voices (v3) and sound effects</li><li>ElevenLabs Scribe (word timings)</li></ul></div>
-      <div class="card"><h4>Direction and review</h4><ul><li>Meta Muse Spark (shot plans, take reviews)</li><li>Meta Muse Wonder (watches and hears the cut)</li><li>Claude Code (production and pipeline engineering)</li></ul></div>
-      <div class="card"><h4>Edit and motion</h4><ul><li>Remotion (kinetic type, compositing)</li><li>ffmpeg</li><li>Blender (2.5D camera work)</li></ul></div>
-      <div class="card"><h4>Platforms and code</h4><ul><li>Magnific, fal.ai</li><li>Python</li><li>GitHub</li></ul></div>
-    </div>
-  </div>
-</section>
+    <dl>
+      <dt>Animation</dt><dd>Kling 3.0, Kling 2.6, Wan 3.0, FLUX 3 Max</dd>
+      <dt>Keyframes and characters</dt><dd>Nano Banana 2.1, Meta Muse Image</dd>
+      <dt>Music</dt><dd>Eleven Music</dd>
+      <dt>Voices and sound</dt><dd>ElevenLabs v3, ElevenLabs sound effects</dd>
+      <dt>Word timings</dt><dd>ElevenLabs Scribe</dd>
+      <dt>Shot planning and review</dt><dd>Meta Muse Spark, Meta Muse Wonder</dd>
+      <dt>Lyrics and compositing</dt><dd>Remotion</dd>
+      <dt>Edit</dt><dd>ffmpeg</dd>
+      <dt>2.5D camera work</dt><dd>Blender</dd>
+      <dt>Upscaling</dt><dd>Real-ESRGAN</dd>
+      <dt>Platforms</dt><dd>Magnific, fal.ai</dd>
+      <dt>Production engineering</dt><dd>Python, Claude Code</dd>
+    </dl>
+    <p class="end">Mikhil Naika</p>
+  </section>
 
-<footer>
-  <div class="wrap">
-    Mikhil Naika · Mauritius · <a href="https://github.com/Mikhil-sec">github.com/Mikhil-sec</a>
-  </div>
-</footer>
+  <footer class="foot">
+    <span>Mauritius</span>
+    <a href="https://github.com/Mikhil-sec">github.com/Mikhil-sec</a>
+  </footer>
+</main>
 
+<script>
+  // The camera: one shot at a time, each with its own push or pan, crossfading every 7 seconds;
+  // the whole rig leans slightly toward the pointer. Reduced motion: one still frame, no drift.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+  const shots = [...document.querySelectorAll('.shot')];
+  const source = document.getElementById('source');
+  const params = new URLSearchParams(location.search);
+  let i = Math.min(shots.length - 1, Math.max(0, +params.get('shot') || 0));  // ?shot=n starts on another frame
+  function show(n) {
+    shots.forEach((s, k) => s.classList.toggle('on', k === n));
+    source.textContent = shots[n].dataset.film;
+  }
+  show(i);
+  // a link to #films or #tools lands correctly once the web fonts have changed the layout
+  if (location.hash) document.fonts.ready.then(() => document.querySelector(location.hash)?.scrollIntoView());
+  // ?instant skips the opening (used for screenshots)
+  if (location.search.includes('instant')) hero.classList.add('instant', 'open');
+  else requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('open')));
+  if (!still) {
+    setInterval(() => { if (!document.hidden) { i = (i + 1) % shots.length; show(i); } }, 7000);
+    const rig = document.querySelector('.rig');
+    let tx = 0, ty = 0, x = 0, y = 0;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * -2;   // percent
+      ty = ((e.clientY - r.top) / r.height - .5) * -2;
+    });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    (function drift() {
+      x += (tx - x) * .04; y += (ty - y) * .04;
+      rig.style.transform = `translate(${x}%, ${y}%) rotate(${x * .15}deg)`;
+      requestAnimationFrame(drift);
+    })();
+  }
+</script>
 </body>
 </html>
