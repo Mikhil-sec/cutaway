@@ -29,7 +29,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site/media
-          cp site/index.html _site/
+          cp -r site/. _site/          # the page, its background reel, and the saved v1
           cp films/behind_the_door/media/Behind_the_Door.mp4            _site/media/Behind_the_Door.mp4
           cp films/behind_the_door/media/poster.jpg                     _site/media/behind_the_door.jpg
           cp films/55_spring_festivals/media/55_Spring_Festivals_RNA_team.mp4 _site/media/55_Spring_Festivals.mp4
