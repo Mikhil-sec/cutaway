@@ -7,7 +7,7 @@ Read `docs/PROGRESS.md` first. It holds the current status, the decisions made s
 Cutaway is an AI film crew: Muse Spark plans, directs and reviews, Muse Image paints keyframes, an image-to-video model animates them, and ElevenLabs does the music and voices. The repo is public, and its README presents the films.
 
 Finished films (don't change them without being asked):
-- **The Dodo Came Back** (`films/dodo/`): MFDC National Short Film Competition 2026, submitted 16 Nov. Made with `cutaway/director.py` (Wan 3.0 and Kling 2.6). Show only its last 40 s in public until the MFDC rules on prior publication are checked.
+- **The Dodo Came Back** (`films/dodo/`): MFDC National Short Film Competition 2026, submitted 16 Nov. Made with `cutaway/director.py` (Wan 3.0 and Kling 2.6). It won 3rd prize (AI category); since 2026-12-12 the full film is public (`films/dodo/media/The_Dodo_Came_Back.mp4`, the user's decision).
 - **55 Spring Festivals** (public folder `films/55_spring_festivals/`, working folder `films/bootcamp/`, which is gitignored and 3.6 GB): China-Mauritius AI video bootcamp, 21 Nov, made with teammates Seeya Awotar and Yorvan Rengasamy. Made with `cutaway/bootcamp.py` and FLUX 3 Max.
 
 **A new film starts with the bootcamp pipeline.** See "Starting a new film" in `docs/PROGRESS.md`.
