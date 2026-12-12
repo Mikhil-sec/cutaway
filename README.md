@@ -19,6 +19,7 @@ It started with a creator on a small island, with a laptop and no budget, who wa
 
 | | Film | How it was made |
 |---|---|---|
+| <a href="films/behind_the_door/"><img src="films/behind_the_door/media/behind_the_door.gif" width="320" alt="Behind the Door"></a> | **[Behind the Door](films/behind_the_door/)** (2:31). A music video: a boy hides a glowing habit behind his bedroom door, sung happily over the pain, until his friends open it. Five looks for five states, from neon to pencil sketch to melting ink to watercolour. Made for the Chroma Awards Season 2 (Music Video). | Song by **Eleven Music**; keyframes by **Nano Banana 2.1** and every clip by **Kling 3.0** (both via Magnific), hand-picked against continuity and a no-camera-gaze rule; kinetic lyrics and the ghost-fall composites in **Remotion**; ElevenLabs sound effects and voice. |
 | <a href="films/55_spring_festivals/"><img src="films/55_spring_festivals/media/55_photos.gif" width="320" alt="55 Spring Festivals"></a> | **[55 Spring Festivals · 五十五个春节](films/55_spring_festivals/)** (3:59). One shop, one family and 55 years between China and Mauritius. Team Proxima's entry for the China-Mauritius AI Storytelling and AI Video Clip Competition 2026, made in one day at the bootcamp. Made with teammates Seeya Awotar ([seeya0611](https://github.com/seeya0611)) and Yorvan Rengasamy ([yorvan2401](https://github.com/yorvan2401)). | Muse Image keyframes (3 candidates each, Muse Spark picks), animated by **FLUX 3 Max**, every take reviewed by Muse Spark; ElevenLabs score and voices. fal spend: $32.68 |
 | <a href="films/dodo/"><img src="films/dodo/media/dodo.gif" width="320" alt="The Dodo Came Back"></a> | **[The Dodo Came Back](films/dodo/)** (2:04). The dodo returns to a Mauritius that no longer has a place for it. MFDC National Short Film Competition 2026, AI category, theme "What If the Dodo Returns?" | Muse Image keyframes animated by **Wan 3.0** (Kling 2.6 where Wan failed twice), every take reviewed by Muse Spark, upscaled with Real-ESRGAN; Muse Wonder critiqued the cut over seven versions. fal spend: $44.21 |
 
@@ -76,6 +77,8 @@ python -m cutaway.bootcamp_final timeline         # title, photo inserts, end ca
 python -m cutaway.bootcamp_final render           # bilingual captions and subtitles, mix, MP4
 ```
 
+**The music video** (*Behind the Door*) used a third, lighter workflow: Claude Code drove the Magnific MCP (Nano Banana 2.1 keyframes, Kling 3.0 clips) and the ElevenLabs API directly, under the same reserve-then-settle cap (`cutaway/magnific.py`), with approval gates on every keyframe set and cut. The scripts and the Remotion lyrics project are in [films/behind_the_door/](films/behind_the_door/).
+
 What we learned about prompting FLUX 3 Max is in [docs/FLUX3_PLAYBOOK.md](docs/FLUX3_PLAYBOOK.md), and lessons from both films are in [docs/LESSONS.md](docs/LESSONS.md).
 
 ## Models used
@@ -89,6 +92,8 @@ What we learned about prompting FLUX 3 Max is in [docs/FLUX3_PLAYBOOK.md](docs/F
 | `sam-3.1` (Meta) | Depth layers for the 2.5D Blender pipeline (below) |
 | Wan 3.0, Kling 2.6 Pro, FLUX 3 Max (via fal.ai) | Animating keyframes |
 | ElevenLabs Music, Eleven v3, sound effects (via fal.ai) | Score, voices, sound |
+| Eleven Music, Eleven v3, sound effects, Scribe (ElevenLabs, direct) | *Behind the Door*: the song, the voice line, sound effects, word timings for the lyrics |
+| Nano Banana 2.1, Kling 3.0 (via Magnific) | *Behind the Door*: character sheets, keyframes, every clip |
 
 ## Design choices
 

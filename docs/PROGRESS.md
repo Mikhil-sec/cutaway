@@ -1,6 +1,55 @@
 # Progress
 
-Last updated: 2026-11-24.
+> **Current work (2026-12-08): read [HANDOFF_CHROMA.md](HANDOFF_CHROMA.md) first.** It covers the Chroma Awards entries: the Behind the Door music video in production and the Cars24 ad.
+
+Last updated: 2026-12-08.
+
+## Status (2026-12-09, later): Behind the Door v1 complete
+
+- All 34 shots are animated, with ghost falls, styled lyrics to the end, and the ElevenLabs SFX and the friend's line mixed in.
+- Film: `films/behind_the_door/lyrics/out/behind_the_door_v1.mp4`.
+- Magnific: 22,650 of 40k spent. ElevenLabs: 9,888 of 40k.
+- Next: the user's notes, then the Cars24 ad (fal).
+
+## Status (2026-12-09): Behind the Door, shots 01–19 animated with styled lyrics to 1:27
+
+- Verse 2 (13–19) is done; Magnific spend 14,590 of 40k. Details at the end of `films/behind_the_door/SHOTLIST.md`.
+- Next: the user's notes on `cuts/verse2_v1_phone.mp4` and `lyrics/out/act1_lyrics_v1_phone.mp4`, then chorus 2 (20–24).
+
+## Status (2026-12-08, late): Behind the Door, shots 01–12 animated
+
+- Shots 08–12 have keyframes (14 images, 910 credits) and Kling 3.0 clips (2,310 credits). Magnific spend: 10,390 of 40k.
+- Rough cut `films/behind_the_door/cuts/chorus1_v1_phone.mp4` is waiting for the user's notes.
+- Next: the user's notes, lyrics for 0:30–0:58 in Remotion, then shots 13–19 (verse 2).
+- Details are in `docs/HANDOFF_CHROMA.md` and at the end of `films/behind_the_door/SHOTLIST.md`.
+
+## Status (2026-12-08): change of plan
+
+- **The dodo film:** the user and a teammate re-polish it with local generation on the teammate's GPU laptop. No Kling re-render, and no Magnific or fal spend. `films/dodo/UPGRADE_PLAN.md` still holds the shot notes.
+- **Focus:** the **Cars24 ad** (`films/cars24/CONCEPTS.md`, direction v3, "30-Day Vlog") and a **music video**, both made with Kling for the Kling Awards.
+- **Budget:**
+  - Magnific (cap 38k, 0 spent): Cars24 about 22–26k, music video about 12–16k.
+  - fal ($25.28 usable): the song, voices, and extra music-video clips.
+
+## Status (2026-11-28): Chroma Awards S2 entries (branch `chroma-prep`)
+
+- **The Dodo Came Back won 3rd prize at MFDC** (AI category). MFDC has no objection to publishing it in full.
+- **Targets:** all close 2027-01-07 unless noted.
+  1. The dodo film, upgraded, in Chroma Film & TV "Animation & Anime". Plan: [films/dodo/UPGRADE_PLAN.md](../films/dodo/UPGRADE_PLAN.md).
+  2. A Cars24 spec ad in Chroma Ad "Automotive". Brief summary and concepts: [films/cars24/CONCEPTS.md](../films/cars24/CONCEPTS.md). The brand kit is in `films/cars24/brand/` (gitignored).
+  3. Maybe a XyberDreams Reel (Hero Product Awards, 5–60 s on Instagram, closes 5 Jan).
+  4. The RPG game entry runs separately in `C:\Dev\Project_RPG`.
+- **Student fellowships:** see the local handoff notes (`docs/HANDOFF_CHROMA.md`, not in git).
+- **Money:**
+  - **fal `bootcamp` profile: the $27.28 left is now the user's own** (confirmed 2026-11-28).
+  - **Magnific:** about 40k credits we may use (details in the local handoff notes). `cutaway/magnific.py` is a new API client with a credit ledger (`ledger_magnific.json`) and a hard cap of 38k. It needs `MAGNIFIC_API_KEY` in `.env`. The API's credit costs are unconfirmed, so make one test call, read the real balance before and after, then `calibrate()`.
+  - **Meta models:** keyframes and reviews, as before.
+  - **OpenArt:** 500 trial credits, non-commercial, so don't use them for entries.
+  - **ElevenLabs:** we have only used it through fal. The Starter plan is $1 for the first month until 1 Dec. It is optional, but it gives cleaner proof for the ElevenCreative tool award.
+- **Next:**
+  1. The user picks a Cars24 concept and approves the dodo shot list.
+  2. Get a Magnific API key, then one test call (with the user's OK).
+  3. Repaint keyframes for the user to approve.
 
 ## Status (2026-11-24): both films done; the next session starts a new film
 
@@ -12,7 +61,7 @@ Last updated: 2026-11-24.
   - Public copy: `films/55_spring_festivals/` (README, compressed film, keyframes, character sheets, plan, AI Creation Statement).
 - **GitHub:** everything is merged into `main` (PRs 1 to 7). The README leads with the image-to-video crew and shows both films with GIFs. Teammates Seeya Awotar (seeya0611) and Yorvan Rengasamy (yorvan2401) are invited as collaborators and credited.
 - **fal accounts:**
-  - `bootcamp` profile (`ledger_fal_bootcamp.json`, cap $58): $32.72 spent; **$27.28 left of the $60 the three teammates pooled**. That's their money: ask before using it for anything else.
+  - `bootcamp` profile (`ledger_fal_bootcamp.json`, cap $58): $32.72 spent; **$27.28 left; since 2026-11-28 it is the user's own.**
   - `dodo` profile: the user's own account, $44.21 of the $45 cap spent.
   - FLUX 3 Max's half-price offer ended on 23 Nov. **720p now costs $0.17/s**, so a 4-minute film is about $41 per full take.
 - **Meta Model API:** about $11.50 used on the bootcamp day (about $20 in total). Whether the hackathon credit still pays is unconfirmed; the dashboard updates late.
