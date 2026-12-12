@@ -32,8 +32,8 @@ QUEUE = "https://queue.fal.run"
 load_dotenv(ROOT / ".env")
 
 # One ledger and hard cap per fal account. "dodo": the user's own money, finished. "bootcamp": $60 pooled by
-# three students on a new account (docs/BOOTCAMP.md); the cap leaves $2 of headroom and must never be raised
-# without the user's word. `since`: where fal's usage records for that account start.
+# three students on a new account (docs/BOOTCAMP.md); since 2026-11-28 the $27.28 left is the user's own, for
+# the Chroma entries. The cap leaves $2 of headroom and must never be raised without the user's word. `since`: where fal's usage records for that account start.
 PROFILES = {
     "dodo": {"ledger": "ledger_fal.json", "cap": 45.00, "since": "2026-10-01"},
     "bootcamp": {"ledger": "ledger_fal_bootcamp.json", "cap": 58.00, "since": "2026-11-20"},

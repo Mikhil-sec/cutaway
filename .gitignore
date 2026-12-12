@@ -26,3 +26,22 @@ films/*/versions/
 ledger_fal_bootcamp.json
 films/*/cut_parts/
 films/bootcamp/
+ledger_magnific.json
+films/cars24/brand/
+
+# Local logins and tokens (never commit)
+.cutaway/
+*token*.json
+films/behind_the_door/song/
+films/*/*.log
+films/behind_the_door/cast/
+films/behind_the_door/keyframes/
+films/behind_the_door/clips/
+films/behind_the_door/cuts/
+films/behind_the_door/lyrics/node_modules/
+films/behind_the_door/lyrics/public/
+films/behind_the_door/lyrics/out/
+
+# Local notes and machine config (never commit)
+docs/HANDOFF_CHROMA.md
+.mcp.json

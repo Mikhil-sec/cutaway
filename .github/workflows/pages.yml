@@ -1,0 +1,48 @@
+# Publishes the portfolio (site/) to GitHub Pages. The films' videos and posters are copied in at build time from
+# their folders under films/, so no video is stored twice in the repository.
+name: Portfolio site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "films/*/media/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/media
+          cp site/index.html _site/
+          cp films/behind_the_door/media/Behind_the_Door.mp4            _site/media/Behind_the_Door.mp4
+          cp films/behind_the_door/media/poster.jpg                     _site/media/behind_the_door.jpg
+          cp films/55_spring_festivals/media/55_Spring_Festivals_RNA_team.mp4 _site/media/55_Spring_Festivals.mp4
+          cp films/55_spring_festivals/media/poster.jpg                 _site/media/55_spring_festivals.jpg
+          cp films/dodo/media/The_Dodo_Came_Back.mp4                    _site/media/The_Dodo_Came_Back.mp4
+          cp films/dodo/media/poster.jpg                                _site/media/dodo.jpg
+          touch _site/.nojekyll
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

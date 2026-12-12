@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikhil Naika · AI films</title>
+<meta name="description" content="AI films by Mikhil Naika, Mauritius: The Dodo Came Back (3rd prize, MFDC AI category), 55 Spring Festivals (final stage, China–Mauritius AI Video Competition) and the music video Behind the Door.">
+<meta property="og:title" content="Mikhil Naika · AI films">
+<meta property="og:description" content="Three AI films: an award-winning short, a one-day competition film, and an animated music video.">
+<meta property="og:image" content="https://mikhil-sec.github.io/cutaway/media/behind_the_door.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d12; --panel: #17151d; --line: #2a2733; --text: #ece8f2; --muted: #a59fb3;
+    --warm: #ffc56b; --pink: #ff5fb8; --cyan: #4fd8ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  a { color: var(--warm); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 88px 0 56px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(900px 400px at 85% 0%, rgba(255,95,184,.14), transparent 60%),
+                radial-gradient(700px 360px at 0% 100%, rgba(79,216,255,.10), transparent 60%); }
+  .eyebrow { color: var(--muted); letter-spacing: .18em; text-transform: uppercase; font-size: 13px; font-weight: 600; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; margin: 14px 0 18px; }
+  .lede { font-size: 19px; max-width: 680px; color: #d6d1df; }
+  .cta { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--warm); color: #1b1408; border-color: var(--warm); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: Fraunces, Georgia, serif; font-size: 34px; margin: 0 0 28px; }
+
+  .film { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; margin-bottom: 64px; }
+  .film:last-child { margin-bottom: 0; }
+  video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .film h3 { font-family: Fraunces, Georgia, serif; font-size: 30px; margin: 4px 0 6px; line-height: 1.15; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin: 0 6px 8px 0; }
+  .badge.gold { background: rgba(255,197,107,.14); color: var(--warm); border: 1px solid rgba(255,197,107,.35); }
+  .badge.pink { background: rgba(255,95,184,.12); color: #ff9bd3; border: 1px solid rgba(255,95,184,.35); }
+  .badge.cyan { background: rgba(79,216,255,.10); color: #9be8ff; border: 1px solid rgba(79,216,255,.3); }
+  .film p { margin: 0 0 12px; color: #d6d1df; }
+  .film blockquote { margin: 14px 0; padding: 10px 16px; border-left: 3px solid var(--warm); color: var(--text); font-style: italic; background: rgba(255,197,107,.05); border-radius: 0 8px 8px 0; }
+  .film blockquote span { display: block; font-style: normal; color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .tools { font-size: 14px; color: var(--muted); }
+  .tools b { color: var(--text); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .links { margin-top: 10px; font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h4 { margin: 0 0 8px; font-size: 16px; }
+  .card p, .card li { color: #cfcad8; font-size: 15px; margin: 0; }
+  .card ul { margin: 0; padding-left: 18px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 820px) { .film { grid-template-columns: 1fr; } header { padding-top: 56px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">AI film director · Mauritius</div>
+    <h1>Mikhil Naika</h1>
+    <p class="lede">I make films with AI: I write the story, design every frame, and build the tools that keep characters consistent from the first shot to the last. Three films, three very different briefs.</p>
+    <div class="cta">
+      <a class="btn primary" href="#films">Watch the films</a>
+      <a class="btn" href="https://github.com/Mikhil-sec/cutaway">How they were made (GitHub)</a>
+    </div>
+  </div>
+</header>
+
+<section id="films">
+  <div class="wrap">
+    <h2>Films</h2>
+
+    <article class="film">
+      <video controls preload="metadata" poster="media/behind_the_door.jpg" src="media/Behind_the_Door.mp4"></video>
+      <div>
+        <span class="badge pink">Chroma Awards Season 2 · Music Video</span>
+        <h3>Behind the Door</h3>
+        <div class="meta">Animated music video · 2:31 · 2026</div>
+        <p><b>My role:</b> concept, story and direction.</p>
+        <p>A boy swallows a glowing marble and his world turns neon. He hides it behind his bedroom door, and each dose fades faster, until his friends open the door and bring back a softer, real colour.</p>
+        <p>Five visual styles for five states of mind (clean anime, neon, pencil sketch, melting ink, watercolour), with every change of state animated as a morph. Kinetic lyrics and a "ghost" of him falling out of his own smiling body on the beat.</p>
+        <p class="tools"><b>Tools:</b> Eleven Music (song), Nano Banana 2.1 (keyframes) and Kling 3.0 (animation) via Magnific, ElevenLabs sound effects and voice, Remotion (lyrics and compositing), ffmpeg.</p>
+        <div class="links"><a href="https://github.com/Mikhil-sec/cutaway/tree/main/films/behind_the_door">Making-of, shot list and song plan →</a></div>
+      </div>
+    </article>
+
+    <article class="film">
+      <video controls preload="metadata" poster="media/55_spring_festivals.jpg" src="media/55_Spring_Festivals.mp4"></video>
+      <div>
+        <span class="badge gold">Final stage · top 6 teams</span>
+        <span class="badge cyan">China–Mauritius AI Video Competition 2026</span>
+        <h3>55 Spring Festivals · 五十五个春节</h3>
+        <div class="meta">Short film · 3:59 · English with Chinese subtitles · 2026</div>
+        <p>One shop, one family and 55 years between China and Mauritius, told through the photo taken at the shop door every Spring Festival. Made in one day at the competition bootcamp by Team Proxima: Mikhil Naika, Seeya Awotar and Yorvan Rengasamy.</p>
+        <p><b>My role:</b> lead writer and production lead (story and screenplay, and running the AI production from keyframes to final cut).</p>
+        <blockquote>“The best so far.”<span>A jury member at the public screening</span></blockquote>
+        <p>Results are announced at the award ceremony in January 2027.</p>
+        <p class="tools"><b>Tools:</b> Meta Muse Image (character sheets and keyframes, ageing one face across 55 years), FLUX 3 Max (animation, with speech), Meta Muse Spark (reviewing every take), ElevenLabs (score and voices), a custom one-day Python pipeline.</p>
+        <div class="links"><a href="https://github.com/Mikhil-sec/cutaway/tree/main/films/55_spring_festivals">Making-of, storyboard and characters →</a></div>
+      </div>
+    </article>
+
+    <article class="film">
+      <video controls preload="metadata" poster="media/dodo.jpg" src="media/The_Dodo_Came_Back.mp4"></video>
+      <div>
+        <span class="badge gold">3rd prize · AI category</span>
+        <span class="badge cyan">MFDC National Short Film Competition 2026</span>
+        <h3>The Dodo Came Back</h3>
+        <div class="meta">Short film · 2:04 · 2026</div>
+        <p>The dodo returns to a Mauritius that no longer has a place for it. Theme: "What if the dodo returns?"</p>
+        <p><b>My role:</b> writer, director and producer; I also built the AI pipeline that made it.</p>
+        <p class="tools"><b>Tools:</b> Meta Muse Image (keyframes), Wan 3.0 and Kling 2.6 (animation), Meta Muse Spark (reviewing every take), Muse Wonder (critiquing the cut over seven versions), Real-ESRGAN upscaling, sound and score via fal.ai, and Cutaway, the AI film pipeline I built for it.</p>
+        <div class="links"><a href="https://github.com/Mikhil-sec/cutaway">Cutaway, the pipeline behind it →</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="grid">
+      <div class="card"><h4>Keyframes first</h4><p>Every shot starts as a painted still, checked for continuity before any video is generated. A repaint costs cents; a video take costs far more.</p></div>
+      <div class="card"><h4>Characters that stay on-model</h4><p>Character sheets for every character (and every age), used as references for every frame, so a face holds across a whole film.</p></div>
+      <div class="card"><h4>Approval gates</h4><p>Contact sheets before animation, rough cuts with shot IDs burned in, so notes can name a shot and fixes stay cheap.</p></div>
+      <div class="card"><h4>Budgets that hold</h4><p>Every paid call goes through a hard spending cap checked against the provider's real bill.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tools</h2>
+    <div class="grid">
+      <div class="card"><h4>Video</h4><ul><li>Kling 3.0, Kling 2.6</li><li>Wan 3.0</li><li>FLUX 3 Max</li></ul></div>
+      <div class="card"><h4>Images</h4><ul><li>Nano Banana 2.1</li><li>Meta Muse Image</li><li>Real-ESRGAN upscaling</li></ul></div>
+      <div class="card"><h4>Sound and music</h4><ul><li>Eleven Music</li><li>ElevenLabs voices (v3) and sound effects</li><li>ElevenLabs Scribe (word timings)</li></ul></div>
+      <div class="card"><h4>Direction and review</h4><ul><li>Meta Muse Spark (shot plans, take reviews)</li><li>Meta Muse Wonder (watches and hears the cut)</li><li>Claude Code (production and pipeline engineering)</li></ul></div>
+      <div class="card"><h4>Edit and motion</h4><ul><li>Remotion (kinetic type, compositing)</li><li>ffmpeg</li><li>Blender (2.5D camera work)</li></ul></div>
+      <div class="card"><h4>Platforms and code</h4><ul><li>Magnific, fal.ai</li><li>Python</li><li>GitHub</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Mikhil Naika · Mauritius · <a href="https://github.com/Mikhil-sec">github.com/Mikhil-sec</a>
+  </div>
+</footer>
+
+</body>
+</html>
