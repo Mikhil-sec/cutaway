@@ -14,7 +14,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 SR = 48000
-SONG = HERE / "song" / "FINAL_song_v1.mp3"
+SONG = HERE / "song" / "FINAL_song_v2.wav"  # v1 + "Every face a firework" (29.99-31.68) from take 6, no crack
 SFX = HERE / "sfx"
 OUT = HERE / "song" / "mix_v1.wav"
 
@@ -26,10 +26,12 @@ CUES = [
     (100.05, "door_slam", -3),      # 24: the door slams
     (102.5, "light_dies", -6),      # 24: the orb's light dies with the Orb's cut-off
     (104.0, "ink_drips", -9),       # 25-26: ink drips in the dark
-    (119.6, "knock", -2),           # 28: two knocks
-    (120.2, "friend_line_2", 0),    # 28: "Hey... you in there?"
+    (118.9, "knock", -2),           # 27-28: two knocks, carried over the cut to the door
+    # 28: "Hey... you in there?" (take 2) split in two so it ends before "I'm not fine" (I'm = 120.92)
+    (119.57, "friend_line_2", 0, (0.12, 0.62)),   # "Hey..." over the held "eyes"
+    (120.21, "friend_line_2", 0, (1.00, 1.70)),   # "you in there?"
 ]
-DUCK = (120.05, 122.3, -7)          # song dips under the line
+DUCK = (119.5, 120.9, -5)           # song dips under the line, back up for "I'm not fine"
 
 
 def load(path):
@@ -57,8 +59,11 @@ def main():
             cues.append((e["t"] - 0.02, "ghost_whoosh", -11 + e["level"] * 1.5))
             cues.append((e["t"] + 0.3, "ghost_snap", -13 + e["level"] * 1.5))
     cache = {}
-    for t, name, gain in cues:
+    for t, name, gain, *trim in cues:
         clip = cache.setdefault(name, load(SFX / f"{name}.mp3"))
+        if trim:
+            a, b = trim[0]
+            clip = clip[int(a * SR):int(b * SR)]
         s = int(t * SR)
         n = min(len(clip), len(mix) - s)
         mix[s:s + n] += clip[:n] * 10 ** (gain / 20)
