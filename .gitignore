@@ -41,6 +41,8 @@ films/behind_the_door/cuts/
 films/behind_the_door/lyrics/node_modules/
 films/behind_the_door/lyrics/public/
 films/behind_the_door/lyrics/out/
+films/behind_the_door/upscale_work/
+films/behind_the_door/judging/
 
 # Local notes and machine config (never commit)
 docs/HANDOFF_CHROMA.md

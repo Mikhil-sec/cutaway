@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Composition, OffthreadVideo, staticFile} from 'remo
 import {Opening, OpeningLines} from './Opening';
 import {Verse2Lines} from './Verse2';
 import {Act2Lines, GhostFalls} from './Act2';
+import {BG, ChorusGlitch} from './Glitch';
 
 export const FPS = 24;
 
@@ -19,7 +20,8 @@ const Act1: React.FC = () => (
 // The whole film: clean cut (public/full.mp4), the ghost falls, all lyrics, and the final mix (song + effects).
 const Full: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: 'black'}}>
-    <OffthreadVideo src={staticFile('full.mp4')} muted />
+    <OffthreadVideo src={staticFile(BG)} muted />
+    <ChorusGlitch />
     <GhostFalls />
     <Audio src={staticFile('mix.wav')} />
     <OpeningLines />

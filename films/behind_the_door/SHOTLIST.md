@@ -202,3 +202,69 @@
 - Video creations: 15 4RkyYVa9Aa, 20 s7fjiH1l8e, 21 O6b7njmynm, 22 Do6VErBpcl, 23 gOEsRK6SXO, 24 rgmk4QIxtc, 25 WDOntRtcXe, 26 JNqwzLxOq4, 27 N2r4Vtl6D9, 28 Ifzo5pGtvE, 29 EbMfsmluuO, 30 vQcmxy3a47, 31a s7fjiksl8e, 31b O6b7nSCynm, 32 vQcmxPRa47, 33 vQcmrIEa47, 34 ovAXqeM829.
 
 **Film v1:** `lyrics/out/behind_the_door_v1.mp4` (+ `_phone`); review cut with shot IDs: `cuts/full_v1_phone.mp4`.
+
+## Polish v2 (2026-12-13, in progress)
+
+**Free fixes done:**
+- **Friend's line (28):** take 2 split in `make_mix.py` (CUES take an optional trim). The knock is at 118.9, "Hey…" at 119.57 over "eyes", and "you in there?" at 120.21, ending before "I'm" (120.92). The duck is now 119.5–120.9 at −5 dB. The lyric text is split the same way in `Act2.tsx`. The v1 script is not kept in the project.
+- **Shot 21 ghost:** `track_ghost.py` measures the transform from keyframe s20_A to each frame of shots 20–21 in `lyrics/public/full.mp4` (numpy and Pillow, edge correlation) and writes `lyrics/src/ghost_track.json`. In shot 21 the ghost follows it, with 5-frame smoothing (`GhostFalls`). The push-in turned out to be about 1.25× to 2.17× (the old guess was 1.2× to 1.37×). The tips in 21 are 60% as big, so the ghost's head stays in frame.
+- **The Dutch tilt on 21** is stronger: −0.15 rad (8.6°), zoomed 1.26× (`SHOT_VF`). **Re-run `track_ghost.py` whenever shot 20 or 21 or the clean cut changes.**
+
+**Retakes planned (waiting for the user's credit approval):**
+- **08a:** same keyframe LwaqMRmswO, 3 s, the same prompt plus stable faces. The v1 take is fHTBW4UCDY.
+- **23:** a new keyframe with references best friend Do6GQ3Cpcl, HIM 4RklVaC9Aa and **20A Do6VvTPpcl** (the café and the friends), then 3 s. The v1 keyframe is 8aGBF8aIrU and the take gOEsRK6SXO.
+
+**Polish round 1 (2026-12-13), 470 credits; Magnific is now at 23,120 of 40k spent:**
+- **08a take 2** (N2jX0Mi6D9) is `clips/08a_take2.mp4`. Faces stay clean, but the camera tilts up into the fireworks from 1.0 to 2.0 s and the faces leave the frame. The user chooses between the takes.
+- **23 keyframes:** new A lJuniZZgv9 (Claude's pick), new B dt2kuHsXSL, saved as `keyframes/s23v2_A/B.png`. They show the right café and friends, in grey pencil, with only the red jacket and yellow hoodie in colour.
+- **The AI ghost for 21 (the user's idea):** the start is 20A, and the end is a sketch self tearing out of him. End A mEclKrchJQ (white sketch lines; Claude's pick), end B p8R5CQ2ehw (a solid grey figure grabbing him). Files: `keyframes/s21end_A/B.png`. If the clip doesn't work, revert to the tracked composite.
+- Contact sheet: `keyframes/s21_s23_polish_options.jpg`.
+
+**Polish round 2 (2026-12-13), 490 credits; Magnific is now at 23,610 of 40k spent:**
+- **The user's picks:** 08a keeps v1 (take 2 rejected: it tilts up into the fireworks and loses the faces). 21 end A, 23 new A.
+- **Shot 21 take 2 (gOQYZGlSXO), the AI ghost:** 4 s, start 20A, end mEclKrchJQ. A white smoke-sketch seeps out from 0.5 s, tears free at about 2.25 s, then claws at his head and jerks; his smile stays frozen. It is now `clips/21.mp4`, and the old take is `21_take1.mp4`.
+  - `SHOT_VF["21"]` is now a 1.12× cut-in anchored right, with no tilt, because the tilt cropped the ghost.
+  - `GhostFalls` stops at 92.0. The tracked composite and `ghost_track.json` stay as the fallback: to revert, swap the clips back, restore the old `SHOT_VF`, change the gate back to `t > 96.0`, and restore the old events in ghost.json.
+  - The shot 21 events in `ghost.json` now only time the whooshes to the clip's moves: 92.55, 94.22, 94.5, 95.1, 95.5 and the fall at 95.85.
+- **Shot 23 take 2 (ksm3P6216B):** same café and friends, in pencil grey; he exits by 1.5 s and she rises. It is now `clips/23.mp4`, and the old take is `23_take1.mp4`.
+- **Review:** `cuts/full_v2_phone.mp4` (labelled) and `lyrics/out/polish_v2_s20-23_phone.mp4` (styled 1:27–1:40). **Next:** the user's notes, the full Remotion render, the 9:16 cut, then the public copy on a branch with a PR.
+- **Noticed, not changed:** shot 22 shows him in a grey hoodie at a different, purple café.
+
+**Polish round 3 (2026-12-13), 350 credits; Magnific is now at 23,960 of 40k spent (the balance should read 16,040):**
+- **The full v2 render** at 1920×1080 (`--scale=1.5`; the text is sharp, but the video is still 720p scaled up): `lyrics/out/behind_the_door_v2.mp4` (+ `_phone`, CRF 25, under 30 MB for SendUserFile).
+- **Shot 20 take 2 (VX6HKgvMMU), the AI ghost:** 5 s, start and end both 20A. White wisps burst from his chest at about 1.5–2.4 s and 3.9–4.3 s (measured), with small flickers at 3.1 and 3.5. It reads more as a flare than a figure. It is now `clips/20.mp4`, and the old take is `20_take1.mp4`.
+  - `DRAWN_GHOST = false` in Act2.tsx.
+  - The shot 20 whooshes in ghost.json are re-timed to 88.85, 89.35, 90.4, 90.8 and 91.2. The old events are kept as `shot20_drawn_events_v2`.
+  - **To revert:** swap the clips back, set `DRAWN_GHOST = true`, and put back the old events.
+- **"Every face" (30.58–30.90): the voice cracks** in the final take (3b), and take 4 is identical there. Take 5 has a different performance at zero lag. The A/B (now, take 5, and a splice of take 5's 30.45–31.08 s with 30 ms crossfades) is waiting for the user's ear.
+- **Upscale decision:** Magnific's upscale of the whole film costs about 60–73k credits, so not possible. Plan: Real-ESRGAN (free, local) as the base, then maybe Magnific on a few shots chosen at the very end with whatever is left, keeping a reserve for Cars24.
+
+**Polish round 4 (2026-12-13):**
+- **Shot 20 front-ghost keyframes** (130 credits): front A MBiqLK5DCm (Claude's pick: the sketch lunges out of his chest over the table, in profile) and front B jUfAVnWLD0. Files: `keyframes/s20front_A/B.png`, sheet `s20_front_options.jpg`. Next: a 5 s clip, 20A to the picked frame (350), after the user picks.
+- **"Every face" re-sing:** `make_take6.py` re-sings pre-chorus 1 (26.05–34.2) of take 4, which matches the final there. Output `song/take_06.mp3`, 1,896 ElevenLabs credits (now 11,784 of 40k). The kept sections are re-rendered, not copied, but the seams line up with the final (within 6 ms at 26 and 34.3 s). So only 26.0–34.25 goes into the final, with 60 ms crossfades. The A/B is with the user. **If it's accepted:** write the spliced song as the new FINAL (keep v1), and re-check the word timings of 26–34 s for the lyrics.
+
+**Polish round 5 (2026-12-13), 350 credits; Magnific is now at 24,440 of 40k spent:**
+- **The user picked front B** as shot 20's end frame. Take 3 (1lhR0qir4r): glitch streaks from 1.5 s, then the sketch lurches out of his chest at about 2.6 s, hunches and clutches its head, eyes down; his body fades pale. It is now `clips/20.mp4`; the flare take is `20_take2_flare.mp4` and the original is `20_take1.mp4`. The shot 20 whooshes in ghost.json are set from the measured motion peaks: 88.58, 89.07, 89.82, 90.57, 90.82, 91.57.
+- **Song v2:** the user wants only "Every face a firework" from take 6. `song/FINAL_song_v2.wav` is v1 with take 6's 29.99–31.68 s (40 ms crossfades), including take 6's short "you.". `make_mix.py` and `roughcut.py` use it.
+  - `lyrics/src/words.json` words 52–56 now have take 6's timings (scribe on the excerpt: `song/review/take_06_pre_words.json`).
+  - The roughcut captions still read `FINAL_song_v1_words.json`, which is fine for review.
+- **Full v3 render:** `lyrics/out/behind_the_door_v3.mp4` (1080p, `--scale=1.5`).
+
+**Muse Wonder audio test (2026-12-13), $0.046 of Meta credit:** a 20 s clip (26–46 s: the clean background with no on-screen text, plus mix_v1 with the song v2 line), sent as `video_url` at 2 fps.
+- **Result:** a word-perfect transcript of the sung lyrics; it found the female Orb echo on "it's all for you" at 3–4 s and 7–8 s, the chorus drop at about 8–9 s (truth 8.4), and named the instruments. No voice crack on the new "Every face".
+- **Conclusion:** Muse Wonder hears music and singing in a video's audio track. Use it, not Muse Spark 1.3 (Meta's docs say audio on 1.3 is degraded).
+- **Next:** the user's call on blind judging against the top Chroma video (~$1 total).
+
+## Chorus 2 polish after a blind review (2026-12-13)
+
+- **Fix 2 applied (2026-12-13, free):** `lyrics/src/Glitch.tsx` (`ChorusGlitch`, in `Full` above the background).
+  - On 21 measured hits of chorus 2 (87.2–98.0), it gives 4 frames of RGB split, 3 torn hue-shifted slices, a zoom punch, a jitter and a 2-frame freeze. Hits of strength ≥ 4.4 also get a 28% white flash.
+  - The lyrics and intrusive words are untouched (the user's choice: the pile-up is the chaos).
+  - Preview: `lyrics/out/glitch_s20-23_phone.mp4`.
+  - The sofa pile-on retake (02) was not wanted.
+- **Photosensitivity check (2026-12-13):** an approximate Harding/ITU-R BT.1702 test.
+  - The test counts flashes as opposing relative-luminance swings of ≥ 0.1 (darker state < 0.8) over the whole frame or a quarter of it, plus saturated-red swings; more than 3 in any second fails.
+  - Self-test: a 6 Hz strobe fails (6/s) and a 2 Hz blink passes.
+  - Results: the glitch section 1:26–1:39 is at worst **2/s**, and the full v3 at worst **1/s**. Both pass.
+  - Decision proposed: no on-screen warning (it would cost the opening hook). Instead, the YouTube description and the submission say "Contains brief flashing and glitch effects (1:26–1:38)".
+  - Script: `flashcheck.py <video> [start_seconds]`.

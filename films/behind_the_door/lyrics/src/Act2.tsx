@@ -4,6 +4,7 @@ import React from 'react';
 import {Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CLEAN, HAND, Line, WORDS, Word, shadow} from './Opening';
 import ghost from './ghost.json';
+import track from './ghost_track.json';
 
 const useT = () => {
   const frame = useCurrentFrame();
@@ -18,16 +19,34 @@ const warmGlow = '0 2px 3px rgba(70,35,0,0.95), 0 0 10px rgba(90,45,0,0.8), 0 0 
 type Ev = {t: number; level: number; fall?: boolean};
 const EVENTS = (ghost as {events: Ev[]}).events;
 
+// Shot 21 (92.0-96.0): the camera pushes in (about 1.2x to 2.1x) and is tilted in the edit. track_ghost.py measured
+// the keyframe-to-frame transform on every frame; average 5 frames to take out jitter.
+const TRACK = track as {fps: number; first: number; m: number[][]};
+const SHOT21 = [Math.round(92.0 * TRACK.fps), Math.round(96.0 * TRACK.fps) - 1];
+const trackAt = (frame: number) => {
+  const f = Math.min(Math.max(frame, SHOT21[0]), SHOT21[1]);
+  const rows = [-2, -1, 0, 1, 2].map((d) => Math.min(Math.max(f + d, SHOT21[0]), SHOT21[1]))
+    .map((g) => TRACK.m[g - TRACK.first]);
+  return rows[0].map((_, k) => rows.reduce((s, row) => s + row[k], 0) / rows.length);
+};
+
 // The grey sketch ghost (white lines on black, composited with "screen") tipping out of his body on each event
 // and snapping back like a rewind; the last one falls and stays until the cut to shot 22 (96.0).
+// false = shots 20-21 use the AI ghost in their Kling clips. true = the drawn ghost in shot 20 (needs clips/20_take1.mp4
+// as 20.mp4 and ghost.json's shot20_drawn_events_v2 as its events).
+const DRAWN_GHOST = false;
+
 export const GhostFalls: React.FC = () => {
   const t = useT();
-  if (t < 87.3 || t > 96.0) return null;
+  // Shot 21 (from 92.0) has the ghost in the Kling clip itself (take 2); the tracked composite below is the fallback.
+  if (!DRAWN_GHOST || t < 87.3 || t >= 92.0) return null;
   let angle = 0, dx = 0, dy = 0, op = 0;
+  // In shot 21 he fills the frame, so smaller tips keep the ghost's head in shot.
+  const tip = t >= 92.0 ? 0.6 : 1;
   for (const e of EVENTS) {
     const d = t - e.t;
     if (d < 0) continue;
-    const A = e.level >= 3 ? 38 : e.level >= 2 ? 26 : e.level >= 1.5 ? 20 : 14;
+    const A = (e.level >= 3 ? 38 : e.level >= 2 ? 26 : e.level >= 1.5 ? 20 : 14) * tip;
     if (e.fall) {
       if (d > 1.2) continue;
       angle = interpolate(d, [0, 0.45], [0, 82], clamp);
@@ -43,17 +62,16 @@ export const GhostFalls: React.FC = () => {
     }
   }
   if (op <= 0.01) return null;
-  // Shot 21 is tilted and zoomed in the edit and pushes in: follow it roughly.
-  const in21 = t >= 92.0;
-  const push = in21 ? interpolate(t, [92, 96], [1.0, 1.14], clamp) : 1;
-  const frameT = in21 ? `translate(-7%, -4%) rotate(-5.7deg) scale(${1.2 * push})` : '';
+  // Shot 21 is tilted and zoomed in the edit and pushes in: follow the measured track.
+  const in21 = tip < 1;
+  const frameT = in21 ? `matrix(${trackAt(Math.round(t * TRACK.fps)).join(',')})` : '';
   const layer = (a: number, o: number, k: number) => (
     <Img key={k} src={staticFile('ghost20.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%',
       opacity: o, transformOrigin: '72% 88%',
       transform: `translate(${dx * (k ? 0.6 : 1)}%, ${dy}%) rotate(${a}deg)`}} />
   );
   return (
-    <div style={{position: 'absolute', inset: 0, transform: frameT, transformOrigin: '50% 50%', mixBlendMode: 'screen'}}>
+    <div style={{position: 'absolute', inset: 0, transform: frameT, transformOrigin: '0 0', mixBlendMode: 'screen'}}>
       {layer(angle * 0.55, op * 0.35, 1)}
       {layer(angle, op, 0)}
     </div>
@@ -180,7 +198,8 @@ export const Act2Lines: React.FC = () => {
         {r(250, 252).map((i) => <Word key={i} i={i} out={120.3} enter="whisper" style={{fontSize: 46, opacity: interpolate(t, [119.4, 120.3], [1, 0.2], clamp)}} />)}
       </Line>
       {/* 28: the best friend through the door */}
-      <Timed a={120.2} b={122.2} x="28%" y="26%" style={{...handWarm, fontSize: 58}}>hey… you in there?</Timed>
+      <Timed a={119.6} b={121.8} x="28%" y="26%" style={{...handWarm, fontSize: 58}}>hey…</Timed>
+      <Timed a={120.25} b={121.8} x="40%" y="26%" style={{...handWarm, fontSize: 58}}>you in there?</Timed>
       {/* final chorus */}
       <Line x="8%" y="76%" width="84%" style={{fontFamily: CLEAN, color: '#fff', textShadow: shadow, textAlign: 'center'}}>
         {r(253, 258).map((i) => <Word key={i} i={i} out={125.2} style={{fontSize: 44, fontWeight: 400, transform: `translateY(${Math.sin(t * 30 + i) * 1.5}px)`}} />)}

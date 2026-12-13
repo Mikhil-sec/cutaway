@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CLIPS, CUTS = HERE / "clips", HERE / "cuts"
-SONG = HERE / "song" / "FINAL_song_v1.mp3"
+SONG = HERE / "song" / "FINAL_song_v2.wav"
 WORDS = HERE / "song" / "FINAL_song_v1_words.json"
 
 
@@ -64,7 +64,7 @@ CLIP_START = {"19b": 1.5, "22": 1.0, "28": 0.6, "30": 0.6}
 # Extra filters per shot, applied before scaling: the crash-out (25-29) has no colour at all (SONG.md), except the
 # warm light under the door in 28; 21 gets a Dutch tilt (rotated, zoomed so no corners show).
 SHOT_VF = {
-    "21": "rotate=-0.1,scale=iw*1.2:ih*1.2,crop=iw/1.2:ih/1.2",
+    "21": "scale=iw*1.12:ih*1.12,crop=iw/1.12:ih/1.12:iw-ow:(ih-oh)*0.25",  # take 2 (AI ghost): a cut-in on him and the ghost at the right edge
     "25": "hue=s=0", "26": "hue=s=0", "27": "hue=s=0", "29": "hue=s=0",
 }
 
